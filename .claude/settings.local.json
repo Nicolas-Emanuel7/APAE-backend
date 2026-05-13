@@ -2,7 +2,17 @@
   "permissions": {
     "allow": [
       "Bash(python manage.py makemigrations servicos)",
+<<<<<<< HEAD
       "Bash(.\\\\venv\\\\Scripts\\\\python.exe manage.py makemigrations servicos)"
+=======
+      "Bash(pip install *)",
+      "Bash(python manage.py migrate)",
+      "Bash(python manage.py makemigrations users)",
+      "Bash(python manage.py makemigrations)",
+      "Bash(del db.sqlite3)",
+      "Bash(Remove-Item \"C:\\\\Users\\\\Nicolas\\\\Desktop\\\\Projetos\\\\PESSOAL\\\\APAE-backend\\\\db.sqlite3\" -ErrorAction SilentlyContinue)",
+      "Bash(timeout 5 python manage.py check)"
+>>>>>>> ba211a1a14515fa2c3bec6d5f78b5f64434c72d7
     ]
   }
 }

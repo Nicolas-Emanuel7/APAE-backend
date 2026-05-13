@@ -14,6 +14,8 @@ from drf_spectacular.views import (
     SpectacularRedocView,
 )
 
+from apps.noticias.urls import public_urlpatterns as noticias_public_urls
+from apps.noticias.urls import admin_urlpatterns as noticias_admin_urls
 from apps.servicos.urls import public_urlpatterns as servicos_public_urls
 from apps.servicos.urls import admin_urlpatterns as servicos_admin_urls
 from apps.regioes.urls import public_urlpatterns as regioes_public_urls
@@ -45,12 +47,16 @@ urlpatterns = [
         name='redoc'
     ),
 
-    # Apps
-    path('api/v1/noticias/', include('apps.noticias.urls')),
+    # Public endpoints
+    path('api/v1/noticias/', include(noticias_public_urls)),
     path('api/v1/servicos/', include(servicos_public_urls)),
-    path('api/v1/admin/servicos/', include(servicos_admin_urls)),
     path('api/v1/regioes/', include(regioes_public_urls)),
+
+    # Admin endpoints
+    path('api/v1/admin/noticias/', include(noticias_admin_urls)),
+    path('api/v1/admin/servicos/', include(servicos_admin_urls)),
     path('api/v1/admin/regioes/', include(regioes_admin_urls)),
 ]
 
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
