@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python manage.py makemigrations servicos)",
+      "Bash(.\\\\venv\\\\Scripts\\\\python.exe manage.py makemigrations servicos)"
+    ]
+  }
+}

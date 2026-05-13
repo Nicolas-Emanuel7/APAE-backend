@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 
@@ -11,6 +13,9 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
     SpectacularRedocView,
 )
+
+from apps.servicos.urls import public_urlpatterns as servicos_public_urls
+from apps.servicos.urls import admin_urlpatterns as servicos_admin_urls
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -40,4 +45,8 @@ urlpatterns = [
 
     # Apps
     path('api/v1/noticias/', include('apps.noticias.urls')),
+    path('api/v1/servicos/', include(servicos_public_urls)),
+    path('api/v1/admin/servicos/', include(servicos_admin_urls)),
 ]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
