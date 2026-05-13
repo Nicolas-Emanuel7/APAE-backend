@@ -49,6 +49,8 @@ INSTALLED_APPS = [
     'apps.core',
     'apps.servicos',
     'apps.regioes',
+    'apps.campanhas',
+    'apps.informacoes_institucionais',
 
     'drf_spectacular',
 ]
