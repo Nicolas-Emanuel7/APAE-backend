@@ -16,6 +16,8 @@ from drf_spectacular.views import (
 
 from apps.servicos.urls import public_urlpatterns as servicos_public_urls
 from apps.servicos.urls import admin_urlpatterns as servicos_admin_urls
+from apps.regioes.urls import public_urlpatterns as regioes_public_urls
+from apps.regioes.urls import admin_urlpatterns as regioes_admin_urls
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -47,6 +49,8 @@ urlpatterns = [
     path('api/v1/noticias/', include('apps.noticias.urls')),
     path('api/v1/servicos/', include(servicos_public_urls)),
     path('api/v1/admin/servicos/', include(servicos_admin_urls)),
+    path('api/v1/regioes/', include(regioes_public_urls)),
+    path('api/v1/admin/regioes/', include(regioes_admin_urls)),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
