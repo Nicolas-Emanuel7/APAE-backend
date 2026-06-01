@@ -34,9 +34,9 @@ class AdminInformacoesViewSet(
         return InformacaoInstitucional.objects.filter(ativo=True)
 
     def get_serializer_class(self):
-        if self.action == 'create':
+        if self.action == "create":
             return AdminCreateInformacaoSerializer
-        if self.action in ['update', 'partial_update']:
+        if self.action in ["update", "partial_update"]:
             return AdminUpdateInformacaoSerializer
         return AdminRetrieveInformacaoSerializer
 

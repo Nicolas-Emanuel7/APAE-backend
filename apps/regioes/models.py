@@ -11,7 +11,7 @@ class Regiao(models.Model):
     atualizado_em = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['ordem_exibicao']
+        ordering = ["ordem_exibicao"]
 
     def __str__(self) -> str:
-        return f'{self.nome} - {self.estado}'
+        return f"{self.nome} - {self.estado}"

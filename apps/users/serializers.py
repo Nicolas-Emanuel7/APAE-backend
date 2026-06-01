@@ -1,5 +1,4 @@
 from django.contrib.auth.password_validation import validate_password
-
 from rest_framework import serializers
 
 from .models import User
@@ -8,42 +7,36 @@ from .services import UserValidationService
 
 class AdminCreateUserSerializer(serializers.ModelSerializer):
 
-    password = serializers.CharField(
-        write_only=True
-    )
+    password = serializers.CharField(write_only=True)
 
     class Meta:
 
         model = User
 
         fields = [
-            'id',
-            'username',
-            'email',
-            'password',
-            'nome_completo',
-            'telefone',
+            "id",
+            "username",
+            "email",
+            "password",
+            "nome_completo",
+            "telefone",
         ]
 
         read_only_fields = [
-            'id',
+            "id",
         ]
 
     def validate(self, attrs):
 
-        UserValidationService.validate_email(
-            attrs.get('email')
-        )
+        UserValidationService.validate_email(attrs.get("email"))
 
-        UserValidationService.validate_telefone(
-            attrs.get('telefone')
-        )
+        UserValidationService.validate_telefone(attrs.get("telefone"))
 
         return attrs
 
     def create(self, validated_data):
 
-        password = validated_data.pop('password')
+        password = validated_data.pop("password")
 
         user = User(**validated_data)
 
@@ -65,29 +58,25 @@ class AdminUpdateUserSerializer(serializers.ModelSerializer):
         model = User
 
         fields = [
-            'username',
-            'email',
-            'nome_completo',
-            'telefone',
+            "username",
+            "email",
+            "nome_completo",
+            "telefone",
         ]
 
     def validate(self, attrs):
 
         user = self.instance
 
-        email = attrs.get('email')
-        telefone = attrs.get('telefone')
+        email = attrs.get("email")
+        telefone = attrs.get("telefone")
 
         if email:
-            UserValidationService.validate_email(
-                email=email,
-                ignore_user_id=user.id
-            )
+            UserValidationService.validate_email(email=email, ignore_user_id=user.id)
 
         if telefone:
             UserValidationService.validate_telefone(
-                telefone=telefone,
-                ignore_user_id=user.id
+                telefone=telefone, ignore_user_id=user.id
             )
 
         return attrs
@@ -95,30 +84,20 @@ class AdminUpdateUserSerializer(serializers.ModelSerializer):
     def update(self, instance, validated_data):
 
         old_email = instance.email
-        new_email = validated_data.get('email')
+        new_email = validated_data.get("email")
 
         if new_email and new_email != old_email:
             instance.email_confirmado = False
 
-        instance.username = validated_data.get(
-            'username',
-            instance.username
-        )
+        instance.username = validated_data.get("username", instance.username)
 
-        instance.email = validated_data.get(
-            'email',
-            instance.email
-        )
+        instance.email = validated_data.get("email", instance.email)
 
         instance.nome_completo = validated_data.get(
-            'nome_completo',
-            instance.nome_completo
+            "nome_completo", instance.nome_completo
         )
 
-        instance.telefone = validated_data.get(
-            'telefone',
-            instance.telefone
-        )
+        instance.telefone = validated_data.get("telefone", instance.telefone)
 
         instance.save()
 
@@ -132,15 +111,15 @@ class UserMeSerializer(serializers.ModelSerializer):
         model = User
 
         fields = [
-            'id',
-            'username',
-            'email',
-            'nome_completo',
-            'telefone',
-            'email_confirmado',
-            'is_staff',
-            'is_active',
-            'criado_em',
+            "id",
+            "username",
+            "email",
+            "nome_completo",
+            "telefone",
+            "email_confirmado",
+            "is_staff",
+            "is_active",
+            "criado_em",
         ]
 
 
@@ -151,29 +130,25 @@ class UpdateMyDataSerializer(serializers.ModelSerializer):
         model = User
 
         fields = [
-            'username',
-            'email',
-            'nome_completo',
-            'telefone',
+            "username",
+            "email",
+            "nome_completo",
+            "telefone",
         ]
 
     def validate(self, attrs):
 
         user = self.instance
 
-        email = attrs.get('email')
-        telefone = attrs.get('telefone')
+        email = attrs.get("email")
+        telefone = attrs.get("telefone")
 
         if email:
-            UserValidationService.validate_email(
-                email=email,
-                ignore_user_id=user.id
-            )
+            UserValidationService.validate_email(email=email, ignore_user_id=user.id)
 
         if telefone:
             UserValidationService.validate_telefone(
-                telefone=telefone,
-                ignore_user_id=user.id
+                telefone=telefone, ignore_user_id=user.id
             )
 
         return attrs
@@ -181,30 +156,20 @@ class UpdateMyDataSerializer(serializers.ModelSerializer):
     def update(self, instance, validated_data):
 
         old_email = instance.email
-        new_email = validated_data.get('email')
+        new_email = validated_data.get("email")
 
         if new_email and new_email != old_email:
             instance.email_confirmado = False
 
-        instance.username = validated_data.get(
-            'username',
-            instance.username
-        )
+        instance.username = validated_data.get("username", instance.username)
 
-        instance.email = validated_data.get(
-            'email',
-            instance.email
-        )
+        instance.email = validated_data.get("email", instance.email)
 
         instance.nome_completo = validated_data.get(
-            'nome_completo',
-            instance.nome_completo
+            "nome_completo", instance.nome_completo
         )
 
-        instance.telefone = validated_data.get(
-            'telefone',
-            instance.telefone
-        )
+        instance.telefone = validated_data.get("telefone", instance.telefone)
 
         instance.save()
 
@@ -218,24 +183,20 @@ class UpdatePasswordSerializer(serializers.Serializer):
 
     def validate(self, attrs):
 
-        user = self.context['request'].user
+        user = self.context["request"].user
 
-        if not user.check_password(attrs['senha_atual']):
-            raise serializers.ValidationError({
-                'senha_atual': 'Senha atual incorreta.'
-            })
+        if not user.check_password(attrs["senha_atual"]):
+            raise serializers.ValidationError({"senha_atual": "Senha atual incorreta."})
 
-        validate_password(attrs['nova_senha'])
+        validate_password(attrs["nova_senha"])
 
         return attrs
 
     def save(self, **kwargs):
 
-        user = self.context['request'].user
+        user = self.context["request"].user
 
-        user.set_password(
-            self.validated_data['nova_senha']
-        )
+        user.set_password(self.validated_data["nova_senha"])
 
         user.save()
 

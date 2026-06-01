@@ -34,9 +34,9 @@ class AdminServicosViewSet(
         return Servico.objects.filter(ativo=True)
 
     def get_serializer_class(self):
-        if self.action == 'create':
+        if self.action == "create":
             return AdminCreateServicoSerializer
-        if self.action in ['update', 'partial_update']:
+        if self.action in ["update", "partial_update"]:
             return AdminUpdateServicoSerializer
         return AdminRetrieveServicoSerializer
 
@@ -56,4 +56,4 @@ class PublicServicosViewSet(
     serializer_class = ServicoPublicSerializer
 
     def get_queryset(self):
-        return Servico.objects.filter(ativo=True).order_by('ordem_exibicao')
+        return Servico.objects.filter(ativo=True).order_by("ordem_exibicao")

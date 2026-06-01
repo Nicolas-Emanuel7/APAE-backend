@@ -13,7 +13,6 @@ from rest_framework.permissions import (
 )
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
-
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
 )
@@ -35,24 +34,21 @@ class AdminUsersViewSet(
     ListModelMixin,
     UpdateModelMixin,
     DestroyModelMixin,
-    GenericViewSet
+    GenericViewSet,
 ):
 
     permission_classes = [IsAdminUserCustom]
 
     def get_queryset(self):
 
-        return User.objects.filter(
-            is_active=True,
-            is_staff=True
-        )
+        return User.objects.filter(is_active=True, is_staff=True)
 
     def get_serializer_class(self):
 
-        if self.action == 'create':
+        if self.action == "create":
             return AdminCreateUserSerializer
 
-        if self.action in ['update', 'partial_update']:
+        if self.action in ["update", "partial_update"]:
             return AdminUpdateUserSerializer
 
         return UserMeSerializer
@@ -63,18 +59,14 @@ class AdminUsersViewSet(
 
         if not user.is_active:
             return Response(
-                {
-                    'detail': 'Usuário já está desativado.'
-                },
-                status=status.HTTP_400_BAD_REQUEST
+                {"detail": "Usuário já está desativado."},
+                status=status.HTTP_400_BAD_REQUEST,
             )
 
         user.is_active = False
         user.save()
 
-        return Response(
-            status=status.HTTP_204_NO_CONTENT
-        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class AuthViewSet(GenericViewSet):
@@ -83,33 +75,29 @@ class AuthViewSet(GenericViewSet):
 
     @action(
         detail=False,
-        methods=['post'],
+        methods=["post"],
         permission_classes=[AllowAny],
-        url_path='solicitar-recuperacao-senha'
+        url_path="solicitar-recuperacao-senha",
     )
     def solicitar_recuperacao_senha(self, request):
 
-        return Response({
-            'detail': 'Endpoint ainda não implementado.'
-        })
+        return Response({"detail": "Endpoint ainda não implementado."})
 
     @action(
         detail=False,
-        methods=['post'],
+        methods=["post"],
         permission_classes=[AllowAny],
-        url_path='recuperar-senha'
+        url_path="recuperar-senha",
     )
     def recuperar_senha(self, request):
 
-        return Response({
-            'detail': 'Endpoint ainda não implementado.'
-        })
+        return Response({"detail": "Endpoint ainda não implementado."})
 
     @action(
         detail=False,
-        methods=['post'],
+        methods=["post"],
         permission_classes=[IsAuthenticated],
-        url_path='solicitar-confirmar-email'
+        url_path="solicitar-confirmar-email",
     )
     def solicitar_confirmar_email(self, request):
 
@@ -117,59 +105,46 @@ class AuthViewSet(GenericViewSet):
 
         if user.email_confirmado:
             return Response(
-                {
-                    'detail': 'Email já confirmado.'
-                },
-                status=status.HTTP_400_BAD_REQUEST
+                {"detail": "Email já confirmado."}, status=status.HTTP_400_BAD_REQUEST
             )
 
-        return Response({
-            'detail': 'Endpoint ainda não implementado.'
-        })
+        return Response({"detail": "Endpoint ainda não implementado."})
 
     @action(
         detail=False,
-        methods=['post'],
+        methods=["post"],
         permission_classes=[AllowAny],
-        url_path='confirmar-email'
+        url_path="confirmar-email",
     )
     def confirmar_email(self, request):
 
-        return Response({
-            'detail': 'Endpoint ainda não implementado.'
-        })
+        return Response({"detail": "Endpoint ainda não implementado."})
 
     @action(
         detail=False,
-        methods=['get'],
+        methods=["get"],
         permission_classes=[IsAuthenticated],
-        url_path='buscar-dados'
+        url_path="buscar-dados",
     )
     def buscar_dados(self, request):
 
-        serializer = UserMeSerializer(
-            request.user
-        )
+        serializer = UserMeSerializer(request.user)
 
         return Response(serializer.data)
 
     @action(
         detail=False,
-        methods=['patch'],
+        methods=["patch"],
         permission_classes=[IsAuthenticated],
-        url_path='atualizar-dados'
+        url_path="atualizar-dados",
     )
     def atualizar_dados(self, request):
 
         serializer = UpdateMyDataSerializer(
-            request.user,
-            data=request.data,
-            partial=True
+            request.user, data=request.data, partial=True
         )
 
-        serializer.is_valid(
-            raise_exception=True
-        )
+        serializer.is_valid(raise_exception=True)
 
         serializer.save()
 
@@ -177,25 +152,18 @@ class AuthViewSet(GenericViewSet):
 
     @action(
         detail=False,
-        methods=['patch'],
+        methods=["patch"],
         permission_classes=[IsAuthenticated],
-        url_path='atualizar-senha'
+        url_path="atualizar-senha",
     )
     def atualizar_senha(self, request):
 
         serializer = UpdatePasswordSerializer(
-            data=request.data,
-            context={
-                'request': request
-            }
+            data=request.data, context={"request": request}
         )
 
-        serializer.is_valid(
-            raise_exception=True
-        )
+        serializer.is_valid(raise_exception=True)
 
         serializer.save()
 
-        return Response({
-            'detail': 'Senha atualizada com sucesso.'
-        })
+        return Response({"detail": "Senha atualizada com sucesso."})

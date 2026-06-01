@@ -1,7 +1,34 @@
 [MASTER]
 load-plugins=pylint_django
+django-settings-module=config.settings
+
+# Put the project root on the path so absolute imports (apps.*) resolve.
+init-hook=import sys, os; sys.path.insert(0, os.getcwd())
+
+# Ignore auto-generated and virtualenv code
+ignore=migrations,venv,.venv,env
+ignore-paths=^.*/migrations/.*$
+
+# Exit non-zero only when the score drops below this threshold.
+fail-under=9.0
 
 [MESSAGES CONTROL]
 disable=
     missing-docstring,
-    invalid-name
+    invalid-name,
+    too-few-public-methods,
+    no-member,
+    import-outside-toplevel,
+    duplicate-code,
+    unused-argument,
+    too-many-ancestors,
+    abstract-method
+
+[FORMAT]
+max-line-length=88
+
+[REPORTS]
+score=yes
+
+[DESIGN]
+max-parents=15

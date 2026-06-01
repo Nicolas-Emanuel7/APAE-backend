@@ -34,9 +34,9 @@ class AdminCampanhasViewSet(
         return Campanha.objects.filter(ativo=True)
 
     def get_serializer_class(self):
-        if self.action == 'create':
+        if self.action == "create":
             return AdminCreateCampanhaSerializer
-        if self.action in ['update', 'partial_update']:
+        if self.action in ["update", "partial_update"]:
             return AdminUpdateCampanhaSerializer
         return AdminRetrieveCampanhaSerializer
 

@@ -5,7 +5,7 @@ class InformacaoInstitucionalService:
 
     @staticmethod
     def create(validated_data: dict) -> InformacaoInstitucional:
-        validated_data['ativo'] = True
+        validated_data["ativo"] = True
         return InformacaoInstitucional.objects.create(**validated_data)
 
     @staticmethod

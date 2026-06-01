@@ -34,9 +34,9 @@ class AdminNoticiasViewSet(
         return Noticia.objects.filter(ativo=True)
 
     def get_serializer_class(self):
-        if self.action == 'create':
+        if self.action == "create":
             return AdminCreateNoticiaSerializer
-        if self.action in ['update', 'partial_update']:
+        if self.action in ["update", "partial_update"]:
             return AdminUpdateNoticiaSerializer
         return AdminRetrieveNoticiaSerializer
 
@@ -56,4 +56,6 @@ class PublicNoticiasViewSet(
     serializer_class = NoticiaPublicSerializer
 
     def get_queryset(self):
-        return Noticia.objects.filter(ativo=True, publicada=True).order_by('-publicado_em')
+        return Noticia.objects.filter(ativo=True, publicada=True).order_by(
+            "-publicado_em"
+        )

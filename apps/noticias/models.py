@@ -5,7 +5,7 @@ class Noticia(models.Model):
     titulo = models.CharField(max_length=255)
     resumo = models.CharField(max_length=500)
     conteudo = models.TextField()
-    imagem_capa = models.ImageField(upload_to='noticias/', blank=True, null=True)
+    imagem_capa = models.ImageField(upload_to="noticias/", blank=True, null=True)
     publicada = models.BooleanField(default=False)
     destaque = models.BooleanField(default=False)
     ativo = models.BooleanField(default=True)
@@ -14,7 +14,7 @@ class Noticia(models.Model):
     publicado_em = models.DateTimeField(blank=True, null=True)
 
     class Meta:
-        ordering = ['-publicado_em']
+        ordering = ["-publicado_em"]
 
     def __str__(self) -> str:
         return str(self.titulo)

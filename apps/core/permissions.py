@@ -1,4 +1,5 @@
-from rest_framework.permissions import BasePermission, SAFE_METHODS
+from rest_framework.permissions import SAFE_METHODS, BasePermission
+
 
 class IsAdminOrReadOnly(BasePermission):
 
@@ -7,8 +8,4 @@ class IsAdminOrReadOnly(BasePermission):
         if request.method in SAFE_METHODS:
             return True
 
-        return (
-            request.user and
-            request.user.is_authenticated and
-            request.user.is_staff
-        )
+        return request.user and request.user.is_authenticated and request.user.is_staff

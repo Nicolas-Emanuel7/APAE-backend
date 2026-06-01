@@ -34,9 +34,9 @@ class AdminRegioesViewSet(
         return Regiao.objects.filter(ativo=True)
 
     def get_serializer_class(self):
-        if self.action == 'create':
+        if self.action == "create":
             return AdminCreateRegiaoSerializer
-        if self.action in ['update', 'partial_update']:
+        if self.action in ["update", "partial_update"]:
             return AdminUpdateRegiaoSerializer
         return AdminRetrieveRegiaoSerializer
 
@@ -56,4 +56,4 @@ class PublicRegioesViewSet(
     serializer_class = RegiaoPublicSerializer
 
     def get_queryset(self):
-        return Regiao.objects.filter(ativo=True).order_by('ordem_exibicao')
+        return Regiao.objects.filter(ativo=True).order_by("ordem_exibicao")

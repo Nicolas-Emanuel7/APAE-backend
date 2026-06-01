@@ -5,3 +5,11 @@ python-decouple>=3.8
 django-cors-headers>=4.7
 Pillow>=11.2
 drf-spectacular>=0.28
+
+# Dev / CI
+pytest>=8.0
+pytest-django>=4.8
+black>=24.0
+isort>=5.13
+pylint>=3.0
+pylint-django>=2.5
