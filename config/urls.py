@@ -8,7 +8,6 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
 )
 from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
     TokenRefreshView,
 )
 
@@ -28,11 +27,12 @@ from apps.regioes.urls import admin_urlpatterns as regioes_admin_urls
 from apps.regioes.urls import public_urlpatterns as regioes_public_urls
 from apps.servicos.urls import admin_urlpatterns as servicos_admin_urls
 from apps.servicos.urls import public_urlpatterns as servicos_public_urls
+from apps.users.views import LoginView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     # JWT
-    path("api/token/", TokenObtainPairView.as_view()),
+    path("api/token/", LoginView.as_view()),
     path("api/token/refresh/", TokenRefreshView.as_view()),
     # Swagger/OpenAPI
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
@@ -56,6 +56,8 @@ urlpatterns = [
     path("api/v1/admin/institucional/", include(institucional_admin_urls)),
     path("api/v1/colaboradores/", include(colaboradores_public_urls)),
     path("api/v1/admin/colaboradores/", include(colaboradores_admin_urls)),
+    # Users / Auth (login, refresh, admins)
+    path("api/v1/", include("apps.users.urls")),
 ]
 
 if settings.DEBUG:
