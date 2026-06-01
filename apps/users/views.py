@@ -17,6 +17,8 @@ from rest_framework_simplejwt.views import (
     TokenObtainPairView,
 )
 
+from apps.core.throttles import LoginRateThrottle
+
 from .models import User
 from .permissions import IsAdminUserCustom
 from .serializers import (
@@ -26,6 +28,12 @@ from .serializers import (
     UpdatePasswordSerializer,
     UserMeSerializer,
 )
+
+
+class LoginView(TokenObtainPairView):
+    """Login JWT com rate limit restritivo (anti brute force)."""
+
+    throttle_classes = [LoginRateThrottle]
 
 
 class AdminUsersViewSet(
