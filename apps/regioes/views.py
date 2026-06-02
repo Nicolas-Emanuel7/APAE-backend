@@ -40,6 +40,15 @@ class AdminRegioesViewSet(
             return AdminUpdateRegiaoSerializer
         return AdminRetrieveRegiaoSerializer
 
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        regiao = serializer.save()
+        output = AdminRetrieveRegiaoSerializer(
+            regiao, context=self.get_serializer_context()
+        )
+        return Response(output.data, status=status.HTTP_201_CREATED)
+
     def destroy(self, request, *args, **kwargs):
         regiao = self.get_object()
         RegiaoService.soft_delete(regiao)

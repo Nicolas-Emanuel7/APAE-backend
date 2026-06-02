@@ -6,8 +6,7 @@ from .models import InformacaoInstitucional
 class AdminCreateInformacaoSerializer(serializers.ModelSerializer):
     class Meta:
         model = InformacaoInstitucional
-        fields = ["id", "chave", "titulo", "conteudo", "imagem"]
-        read_only_fields = ["id"]
+        fields = ["chave", "titulo", "conteudo", "imagem"]
 
     def create(self, validated_data):
         from .services import InformacaoInstitucionalService

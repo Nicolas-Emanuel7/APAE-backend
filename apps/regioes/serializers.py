@@ -6,8 +6,7 @@ from .models import Regiao
 class AdminCreateRegiaoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Regiao
-        fields = ["id", "nome", "estado", "descricao", "ordem_exibicao"]
-        read_only_fields = ["id"]
+        fields = ["nome", "estado", "descricao", "ordem_exibicao"]
 
     def create(self, validated_data):
         from .services import RegiaoService

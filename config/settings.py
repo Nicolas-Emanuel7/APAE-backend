@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "rest_framework_simplejwt",
+    "django_filters",
     "corsheaders",
     "apps.users",
     "apps.noticias",
@@ -51,6 +52,7 @@ INSTALLED_APPS = [
     "apps.informacoes_institucionais",
     "apps.colaboradores",
     "apps.transparencia_documental",
+    "apps.transparencia_financeira",
     "drf_spectacular",
 ]
 

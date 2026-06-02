@@ -49,6 +49,15 @@ class AdminCategoriasViewSet(
             return AdminUpdateCategoriaSerializer
         return AdminRetrieveCategoriaSerializer
 
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        categoria = serializer.save()
+        output = AdminRetrieveCategoriaSerializer(
+            categoria, context=self.get_serializer_context()
+        )
+        return Response(output.data, status=status.HTTP_201_CREATED)
+
     def destroy(self, request, *args, **kwargs):
         categoria = self.get_object()
         TransparenciaCategoriaService.soft_delete(categoria)
@@ -74,6 +83,15 @@ class AdminDocumentosViewSet(
         if self.action in ["update", "partial_update"]:
             return AdminUpdateDocumentoSerializer
         return DocumentoAdminSerializer
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        documento = serializer.save()
+        output = DocumentoAdminSerializer(
+            documento, context=self.get_serializer_context()
+        )
+        return Response(output.data, status=status.HTTP_201_CREATED)
 
     def destroy(self, request, *args, **kwargs):
         documento = self.get_object()

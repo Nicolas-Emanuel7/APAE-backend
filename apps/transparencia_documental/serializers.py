@@ -7,8 +7,7 @@ from .services import TransparenciaDocumentoService
 class AdminCreateCategoriaSerializer(serializers.ModelSerializer):
     class Meta:
         model = TransparenciaCategoria
-        fields = ["id", "nome", "descricao", "ordem_exibicao"]
-        read_only_fields = ["id"]
+        fields = ["nome", "descricao", "ordem_exibicao"]
 
     def create(self, validated_data):
         from .services import TransparenciaCategoriaService
@@ -55,7 +54,6 @@ class AdminCreateDocumentoSerializer(serializers.ModelSerializer):
     class Meta:
         model = TransparenciaDocumento
         fields = [
-            "id",
             "titulo",
             "descricao",
             "categoria",
@@ -65,7 +63,6 @@ class AdminCreateDocumentoSerializer(serializers.ModelSerializer):
             "data_referencia",
             "visivel_publicamente",
         ]
-        read_only_fields = ["id"]
 
     def validate(self, attrs):
         TransparenciaDocumentoService.validar_tipo_documento(

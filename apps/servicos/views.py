@@ -40,6 +40,15 @@ class AdminServicosViewSet(
             return AdminUpdateServicoSerializer
         return AdminRetrieveServicoSerializer
 
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        servico = serializer.save()
+        output = AdminRetrieveServicoSerializer(
+            servico, context=self.get_serializer_context()
+        )
+        return Response(output.data, status=status.HTTP_201_CREATED)
+
     def destroy(self, request, *args, **kwargs):
         servico = self.get_object()
         ServicoService.soft_delete(servico)

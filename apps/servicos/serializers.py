@@ -6,8 +6,7 @@ from .models import Servico
 class AdminCreateServicoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Servico
-        fields = ["id", "titulo", "descricao", "imagem", "ordem_exibicao"]
-        read_only_fields = ["id"]
+        fields = ["titulo", "descricao", "imagem", "ordem_exibicao"]
 
     def create(self, validated_data):
         from .services import ServicoService

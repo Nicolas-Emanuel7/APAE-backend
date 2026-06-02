@@ -7,7 +7,6 @@ class AdminCadastrarFuncionarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Colaborador
         fields = [
-            "id",
             "nome",
             "documento",
             "telefone",
@@ -17,7 +16,6 @@ class AdminCadastrarFuncionarioSerializer(serializers.ModelSerializer):
             "descricao",
             "data_entrada",
         ]
-        read_only_fields = ["id"]
 
     def validate_cargo(self, value):
         if value == Cargo.VOLUNTARIO:
@@ -31,7 +29,6 @@ class AdminCadastrarVoluntarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Colaborador
         fields = [
-            "id",
             "nome",
             "documento",
             "telefone",
@@ -40,7 +37,6 @@ class AdminCadastrarVoluntarioSerializer(serializers.ModelSerializer):
             "descricao",
             "data_entrada",
         ]
-        read_only_fields = ["id"]
 
 
 class AdminAtualizarFuncionarioSerializer(serializers.ModelSerializer):

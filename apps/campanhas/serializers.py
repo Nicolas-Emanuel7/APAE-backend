@@ -7,7 +7,6 @@ class AdminCreateCampanhaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Campanha
         fields = [
-            "id",
             "titulo",
             "descricao",
             "imagem",
@@ -15,7 +14,6 @@ class AdminCreateCampanhaSerializer(serializers.ModelSerializer):
             "destaque",
             "publicada",
         ]
-        read_only_fields = ["id"]
 
     def create(self, validated_data):
         from .services import CampanhaService

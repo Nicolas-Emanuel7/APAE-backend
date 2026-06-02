@@ -7,7 +7,6 @@ class AdminCreateNoticiaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Noticia
         fields = [
-            "id",
             "titulo",
             "resumo",
             "conteudo",
@@ -15,7 +14,6 @@ class AdminCreateNoticiaSerializer(serializers.ModelSerializer):
             "publicada",
             "destaque",
         ]
-        read_only_fields = ["id"]
 
     def create(self, validated_data):
         from .services import NoticiaService

@@ -14,16 +14,11 @@ class AdminCreateUserSerializer(serializers.ModelSerializer):
         model = User
 
         fields = [
-            "id",
             "username",
             "email",
             "password",
             "nome_completo",
             "telefone",
-        ]
-
-        read_only_fields = [
-            "id",
         ]
 
     def validate(self, attrs):
