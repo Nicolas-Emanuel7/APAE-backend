@@ -17,6 +17,8 @@ from apps.colaboradores.urls import admin_urlpatterns as colaboradores_admin_url
 from apps.colaboradores.urls import public_urlpatterns as colaboradores_public_urls
 from apps.doacoes.urls import admin_urlpatterns as doacoes_admin_urls
 from apps.doacoes.urls import public_urlpatterns as doacoes_public_urls
+from apps.galeria.urls import admin_urlpatterns as galeria_admin_urls
+from apps.galeria.urls import public_urlpatterns as galeria_public_urls
 from apps.informacoes_institucionais.urls import (
     admin_urlpatterns as institucional_admin_urls,
 )
@@ -82,6 +84,8 @@ urlpatterns = [
     path("api/v1/admin/colaboradores/", include(colaboradores_admin_urls)),
     path("api/v1/doacoes/", include(doacoes_public_urls)),
     path("api/v1/admin/doacoes/", include(doacoes_admin_urls)),
+    path("api/v1/", include(galeria_public_urls)),
+    path("api/v1/admin/", include(galeria_admin_urls)),
     # Users / Auth (login, refresh, admins)
     path("api/v1/", include("apps.users.urls")),
 ]
