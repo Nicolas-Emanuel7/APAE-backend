@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "apps.colaboradores",
     "apps.transparencia_documental",
     "apps.transparencia_financeira",
+    "apps.doacoes",
     "drf_spectacular",
 ]
 
