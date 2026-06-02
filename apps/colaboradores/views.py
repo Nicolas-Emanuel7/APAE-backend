@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.mixins import DestroyModelMixin, ListModelMixin, RetrieveModelMixin
@@ -19,6 +20,7 @@ from .serializers import (
 from .services import ColaboradorService
 
 
+@extend_schema(tags=["Colaboradores Admin"])
 class AdminColaboradoresViewSet(
     ListModelMixin,
     RetrieveModelMixin,
@@ -111,6 +113,7 @@ class AdminColaboradoresViewSet(
         return Response(AdminRetrieveColaboradorSerializer(colaborador).data)
 
 
+@extend_schema(tags=["Colaboradores Públicos"])
 class PublicColaboradoresViewSet(GenericViewSet):
     permission_classes = []
     authentication_classes = []

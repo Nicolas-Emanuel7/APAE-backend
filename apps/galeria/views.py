@@ -1,4 +1,5 @@
 from django_filters.rest_framework import DjangoFilterBackend
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.mixins import (
@@ -28,6 +29,7 @@ from .serializers import (
 from .services import GaleriaImagemService, GaleriaItemService
 
 
+@extend_schema(tags=["Galeria Admin"])
 class AdminGaleriaItemViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -102,6 +104,7 @@ class AdminGaleriaItemViewSet(
         )
 
 
+@extend_schema(tags=["Galeria Admin"])
 class AdminGaleriaImagemViewSet(
     RetrieveModelMixin,
     UpdateModelMixin,
@@ -120,6 +123,7 @@ class AdminGaleriaImagemViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Galeria Institucional"])
 class PublicGaleriaItemViewSet(
     ListModelMixin,
     RetrieveModelMixin,

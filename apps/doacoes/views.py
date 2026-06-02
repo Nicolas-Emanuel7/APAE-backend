@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.mixins import (
@@ -34,6 +35,7 @@ from .services import (
 )
 
 
+@extend_schema(tags=["Doações Admin"])
 class AdminConfiguracaoPixViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -85,6 +87,7 @@ class AdminConfiguracaoPixViewSet(
         )
 
 
+@extend_schema(tags=["Doações Admin"])
 class AdminMeiosDoacaoViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -118,6 +121,7 @@ class AdminMeiosDoacaoViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Doações Admin"])
 class AdminNecessidadesDoacaoViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -153,6 +157,7 @@ class AdminNecessidadesDoacaoViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Doações"])
 class PublicConfiguracaoPixViewSet(
     ListModelMixin,
     RetrieveModelMixin,
@@ -166,6 +171,7 @@ class PublicConfiguracaoPixViewSet(
         return ConfiguracaoPix.objects.filter(ativo=True)
 
 
+@extend_schema(tags=["Doações"])
 class PublicMeiosDoacaoViewSet(
     ListModelMixin,
     RetrieveModelMixin,
@@ -179,6 +185,7 @@ class PublicMeiosDoacaoViewSet(
         return MeioDoacao.objects.filter(ativo=True).order_by("ordem_exibicao")
 
 
+@extend_schema(tags=["Doações"])
 class PublicNecessidadesDoacaoViewSet(
     ListModelMixin,
     RetrieveModelMixin,

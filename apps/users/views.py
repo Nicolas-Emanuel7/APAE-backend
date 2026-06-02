@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.mixins import (
@@ -30,12 +31,14 @@ from .serializers import (
 )
 
 
+@extend_schema(tags=["Autenticação"])
 class LoginView(TokenObtainPairView):
     """Login JWT com rate limit restritivo (anti brute force)."""
 
     throttle_classes = [LoginRateThrottle]
 
 
+@extend_schema(tags=["Usuários Admin"])
 class AdminUsersViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -85,6 +88,7 @@ class AdminUsersViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Autenticação"])
 class AuthViewSet(GenericViewSet):
 
     queryset = User.objects.all()

@@ -1,4 +1,5 @@
 from django.http import HttpResponseRedirect
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.mixins import (
@@ -29,6 +30,7 @@ from .services import (
 )
 
 
+@extend_schema(tags=["Transparência Documental Admin"])
 class AdminCategoriasViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -64,6 +66,7 @@ class AdminCategoriasViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Transparência Documental Admin"])
 class AdminDocumentosViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -99,6 +102,7 @@ class AdminDocumentosViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Transparência Documental"])
 class PublicCategoriasViewSet(
     ListModelMixin,
     RetrieveModelMixin,
@@ -114,6 +118,7 @@ class PublicCategoriasViewSet(
         )
 
 
+@extend_schema(tags=["Transparência Documental"])
 class PublicDocumentosViewSet(
     ListModelMixin,
     RetrieveModelMixin,

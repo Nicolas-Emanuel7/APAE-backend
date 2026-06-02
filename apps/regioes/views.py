@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.mixins import (
     CreateModelMixin,
@@ -20,6 +21,7 @@ from .serializers import (
 from .services import RegiaoService
 
 
+@extend_schema(tags=["Regiões Admin"])
 class AdminRegioesViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -55,6 +57,7 @@ class AdminRegioesViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Regiões Atendidas"])
 class PublicRegioesViewSet(
     ListModelMixin,
     RetrieveModelMixin,

@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.mixins import (
     CreateModelMixin,
@@ -20,6 +21,7 @@ from .serializers import (
 from .services import CampanhaService
 
 
+@extend_schema(tags=["Campanhas Admin"])
 class AdminCampanhasViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -55,6 +57,7 @@ class AdminCampanhasViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Campanhas Públicas"])
 class PublicCampanhasViewSet(
     ListModelMixin,
     RetrieveModelMixin,

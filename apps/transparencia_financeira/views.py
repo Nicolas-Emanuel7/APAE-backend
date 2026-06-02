@@ -1,5 +1,6 @@
 from django.http import HttpResponseRedirect
 from django_filters.rest_framework import DjangoFilterBackend
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.mixins import (
@@ -29,6 +30,7 @@ from .serializers import (
 from .services import CategoriaFinanceiraService, MovimentacaoFinanceiraService
 
 
+@extend_schema(tags=["Transparência Financeira Admin"])
 class AdminCategoriasFinanceirasViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -64,6 +66,7 @@ class AdminCategoriasFinanceirasViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=["Transparência Financeira Admin"])
 class AdminMovimentacoesFinanceirasViewSet(
     CreateModelMixin,
     RetrieveModelMixin,
@@ -115,6 +118,7 @@ class AdminMovimentacoesFinanceirasViewSet(
         )
 
 
+@extend_schema(tags=["Transparência Financeira"])
 class PublicCategoriasFinanceirasViewSet(
     ListModelMixin,
     RetrieveModelMixin,
@@ -128,6 +132,7 @@ class PublicCategoriasFinanceirasViewSet(
         return CategoriaFinanceira.objects.filter(ativo=True).order_by("ordem_exibicao")
 
 
+@extend_schema(tags=["Transparência Financeira"])
 class PublicMovimentacoesFinanceirasViewSet(
     ListModelMixin,
     RetrieveModelMixin,
